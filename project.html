@@ -1,0 +1,2146 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>RD - Our Projects</title>
+
+    <!-- Mobile Specific Metas -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Favicons -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="60x60"
+      href="assets/img/rd-logo.png"
+    />
+    <meta name="theme-color" content="#ffffff" />
+
+    <!--==============================
+	  Google Fonts
+	============================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Kit -->
+    <script
+      src="https://kit.fontawesome.com/b4796c35bf.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!-- Fontawesome Icon -->
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+    <!-- Google Fonts CSS -->
+    <link rel="stylesheet" href="assets/css/gallery-fonts.css" />
+    <!-- Magnific Popup -->
+    <link rel="stylesheet" href="assets/css/magnific-popup.min.css" />
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!-- Theme Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <style>
+      /* =============================================
+         PROJECT PAGE – CUSTOM STYLES
+         ============================================= */
+
+      /* Filter Bar */
+      .project-filter-bar {
+        background: #fff;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 80px;
+        z-index: 99;
+      }
+      .filter-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .filter-tabs {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .filter-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        font-family: var(--body-font, "DM Sans", sans-serif);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #888;
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 18px 22px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.3s ease;
+      }
+      .filter-btn:hover {
+        color: var(--theme-color, #8b6e4e);
+      }
+      .filter-btn.active {
+        color: var(--theme-color, #8b6e4e);
+        border-bottom-color: var(--theme-color, #8b6e4e);
+      }
+      .tab-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #f0e8df;
+        color: var(--theme-color, #8b6e4e);
+        font-size: 9px;
+        font-weight: 700;
+        margin-left: 6px;
+        transition:
+          background 0.3s ease,
+          color 0.3s ease;
+      }
+      .filter-btn.active .tab-count {
+        background: var(--theme-color, #8b6e4e);
+        color: #fff;
+      }
+
+      .view-toggle {
+        display: flex;
+        gap: 6px;
+        padding: 14px 0;
+      }
+      .view-btn {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #ddd;
+        background: none;
+        border-radius: 3px;
+        color: #999;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .view-btn.active,
+      .view-btn:hover {
+        background: var(--theme-color, #8b6e4e);
+        border-color: var(--theme-color, #8b6e4e);
+        color: #fff;
+      }
+
+      /* Project Count */
+      .project-result-count {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #aaa;
+        padding-bottom: 30px;
+      }
+      .project-result-count strong {
+        color: var(--theme-color, #8b6e4e);
+      }
+
+      /* Grid */
+      /* .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+      } */
+      .project-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 2px;
+        cursor: pointer;
+        background: #111;
+        display: block;
+        text-decoration: none;
+        transition:
+          opacity 0.4s ease,
+          transform 0.4s ease;
+      }
+
+
+      .pc-img {
+        width: 100%;
+        height: 100% !important;
+        object-fit: cover;
+        display: block;
+        min-height: 280px;
+        transition:
+          transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+          filter 0.6s ease;
+        filter: brightness(0.72);
+      }
+      .project-card.featured .pc-img {
+        min-height: 440px;
+      }
+      .project-card:hover .pc-img {
+        transform: scale(1.07);
+        filter: brightness(0.45);
+      }
+      .pc-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(15, 10, 6, 0.92) 0%,
+          rgba(15, 10, 6, 0.15) 55%,
+          transparent 100%
+        );
+        transition: background 0.5s ease;
+      }
+      .project-card:hover .pc-overlay {
+        background: linear-gradient(
+          to top,
+          rgba(15, 10, 6, 0.97) 0%,
+          rgba(15, 10, 6, 0.5) 65%,
+          rgba(15, 10, 6, 0.05) 100%
+        );
+      }
+      .pc-content {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 28px 24px;
+        z-index: 2;
+      }
+      .pc-cat {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+        margin-bottom: 7px;
+      }
+      .pc-title {
+        font-family: "Cormorant Garamond", "DM Sans", serif;
+        font-size: clamp(20px, 2.2vw, 30px);
+        font-weight: 400;
+        color: #fff;
+        margin: 0 0 10px;
+        line-height: 1.2;
+      }
+      .pc-meta {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        transform: translateY(12px);
+        opacity: 0;
+        transition:
+          transform 0.4s ease,
+          opacity 0.4s ease;
+        flex-wrap: wrap;
+      }
+      .project-card:hover .pc-meta {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      .pc-year,
+      .pc-loc {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .pc-loc i {
+        color: var(--theme-color, #8b6e4e);
+        font-size: 9px;
+      }
+      .pc-arrow {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 13px;
+        opacity: 0;
+        transform: translate(8px, -8px);
+        transition: all 0.4s ease;
+        z-index: 3;
+      }
+      .project-card:hover .pc-arrow {
+        opacity: 1;
+        transform: translate(0, 0);
+        background: var(--theme-color, #8b6e4e);
+        border-color: var(--theme-color, #8b6e4e);
+      }
+      .pc-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #ffffff;
+        background: var(--theme-color, #8b6e4e);
+        padding: 5px 11px;
+        border-radius: 2px;
+        z-index: 3;
+      }
+
+      /* List View */
+      .projects-list-view {
+        display: none;
+      }
+      .pl-item {
+        display: grid;
+        grid-template-columns: 70px 1fr auto;
+        gap: 28px;
+        align-items: center;
+        padding: 22px 0;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+        transition: padding-left 0.3s ease;
+      }
+      .pl-item:first-child {
+        border-top: 1px solid #eee;
+      }
+      .pl-item:hover {
+        padding-left: 14px;
+      }
+      .pl-num {
+        font-family: "DM Sans", sans-serif;
+        font-size: 46px;
+        font-weight: 300;
+        color: #ddd;
+        line-height: 1;
+        transition: color 0.3s ease;
+      }
+      .pl-item:hover .pl-num {
+        color: var(--theme-color, #8b6e4e);
+      }
+      .pl-cat {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+        margin-bottom: 5px;
+      }
+      .pl-title {
+        font-family: "DM Sans", sans-serif;
+        font-size: 26px;
+        font-weight: 400;
+        color: #1a1410;
+        margin: 0 0 8px;
+        transition: color 0.3s ease;
+      }
+      .pl-item:hover .pl-title {
+        color: var(--theme-color, #8b6e4e);
+      }
+      .pl-tags {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .pl-tag {
+        font-size: 11px;
+        color: #999;
+        border: 1px solid #e0e0e0;
+        padding: 3px 10px;
+        border-radius: 20px;
+      }
+      .pl-arrow {
+        width: 44px;
+        height: 44px;
+        border: 1px solid #ddd;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #bbb;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+      }
+      .pl-item:hover .pl-arrow {
+        background: var(--theme-color, #8b6e4e);
+        border-color: var(--theme-color, #8b6e4e);
+        color: #fff;
+        transform: rotate(45deg);
+      }
+
+      /* Stats Strip */
+      .stats-strip {
+        background: var(--theme-color);
+        padding: 70px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .stats-strip::before {
+        content: "";
+        position: absolute;
+        top: -60%;
+        right: -5%;
+        width: 450px;
+        height: 450px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(139, 110, 78, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .stat-block {
+        text-align: center;
+        padding: 30px 20px;
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
+        transition: transform 0.4s ease;
+      }
+      .stat-block:last-child {
+        border-right: none;
+      }
+      .stat-block:hover {
+        transform: translateY(-4px);
+      }
+      .stat-ico {
+        font-size: 26px;
+        color: white;
+        display: block;
+        margin-bottom: 14px;
+      }
+      .stat-num-val {
+        font-family: "DM Sans", sans-serif;
+        font-size: 58px;
+        font-weight: 300;
+        color: #fff;
+        line-height: 1;
+        display: inline-block;
+        vertical-align: bottom;
+      }
+      .stat-plus {
+        font-family: "DM Sans", sans-serif;
+        font-size: 36px;
+        color: var(--theme-color, #8b6e4e);
+        vertical-align: bottom;
+        line-height: 1.2;
+      }
+      .stat-lbl {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.35);
+        margin-top: 8px;
+      }
+
+      /* Process */
+      .process-wrap {
+        background: #fff;
+        padding: 90px 0;
+      }
+      .sec-tag {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 3.5px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+        margin-bottom: 12px;
+      }
+      .sec-heading {
+        font-family: "DM Sans", sans-serif;
+        font-size: clamp(38px, 4.5vw, 60px);
+        font-weight: 300;
+        color: #1a1410;
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+      .sec-heading em {
+        font-style: italic;
+        color: var(--theme-color, #8b6e4e);
+      }
+      .sec-sub {
+        color: #999;
+        font-size: 14px;
+        line-height: 1.85;
+        max-width: 420px;
+      }
+
+      .process-row {
+        display: grid;
+        grid-template-columns: 70px 1fr 1fr;
+        gap: 36px;
+        align-items: start;
+        padding: 36px 0;
+        border-bottom: 1px solid #eee;
+        transition: padding-left 0.3s ease;
+      }
+      .process-row:first-child {
+        border-top: 1px solid #eee;
+      }
+      .process-row:hover {
+        padding-left: 16px;
+      }
+      .proc-num {
+        font-family: "DM Sans", sans-serif;
+        font-size: 48px;
+        font-weight: 300;
+        color: #e5e5e5;
+        line-height: 1;
+        transition: color 0.3s ease;
+      }
+      .process-row:hover .proc-num {
+        color: var(--theme-color, #8b6e4e);
+      }
+      .proc-head {
+        font-family: "DM Sans", sans-serif;
+        font-size: 24px;
+        font-weight: 400;
+        color: #1a1410;
+        margin-bottom: 5px;
+      }
+      .proc-sub {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+      }
+      .proc-desc {
+        font-size: 13px;
+        color: #999;
+        line-height: 1.8;
+      }
+
+      /* Testimonials */
+      .testi-wrap {
+        background: #faf7f3;
+        padding: 90px 0;
+      }
+      .testi-card {
+        background: #fff;
+        padding: 40px 34px;
+        border-radius: 2px;
+        height: 100%;
+        transition:
+          transform 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .testi-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 50px rgba(139, 110, 78, 0.1);
+      }
+      .testi-quote-mark {
+        font-family: "DM Sans", sans-serif;
+        font-size: 72px;
+        color: #f0e8df;
+        line-height: 0.6;
+        display: block;
+        margin-bottom: 18px;
+      }
+      .testi-text {
+        font-family: "DM Sans", sans-serif;
+        font-size: 18px;
+        font-style: italic;
+        font-weight: 300;
+        color: #1a1410;
+        line-height: 1.75;
+        margin-bottom: 26px;
+      }
+      .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .testi-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+      }
+      .testi-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1a1410;
+      }
+      .testi-role {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+        margin-top: 2px;
+      }
+
+      /* CTA */
+      .project-cta {
+        background: #1a1410;
+        padding: 110px 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-cta::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("https://images.unsplash.com/photo-1615529182904-14819c35db37?w=1600")
+          center/cover no-repeat;
+        opacity: 0.07;
+      }
+      .cta-tag {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 3.5px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+        margin-bottom: 14px;
+      }
+      .cta-title {
+        font-family: "DM Sans", sans-serif;
+        font-size: clamp(42px, 5.5vw, 72px);
+        font-weight: 300;
+        color: #fff;
+        line-height: 1.1;
+        margin-bottom: 20px;
+      }
+      .cta-title em {
+        font-style: italic;
+        color: var(--theme-color, #8b6e4e);
+      }
+      .cta-desc {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 14px;
+        max-width: 420px;
+        margin: 0 auto 36px;
+        line-height: 1.85;
+      }
+
+      /* Breadcrumb extras */
+      .breadcumb-subtitle {
+        display: block;
+        font-size: 14px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--theme-color, #8b6e4e);
+        margin-bottom: 12px;
+      }
+      .breadcumb-title em {
+        font-style: italic;
+      }
+      .breadcumb-desc {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 18px;
+        max-width: 400px;
+        line-height: 1.85;
+        margin-top: 16px;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+      .hs-num {
+        font-family: "DM Sans", sans-serif;
+        font-size: 40px;
+        font-weight: 300;
+        color: #fff;
+        line-height: 1;
+      }
+      .hs-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: white;
+        margin-top: 4px;
+      }
+
+      /* Scroll indicator */
+      .scroll-hint {
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        z-index: 5;
+      }
+      .scroll-hint-line {
+        width: 1px;
+        height: 38px;
+        background: rgba(255, 255, 255, 0.15);
+        position: relative;
+        overflow: hidden;
+      }
+      .scroll-hint-line::after {
+        content: "";
+        position: absolute;
+        top: -100%;
+        left: 0;
+        width: 1px;
+        height: 100%;
+        background: var(--theme-color, #8b6e4e);
+        animation: scrollPulse 2s ease infinite;
+      }
+      @keyframes scrollPulse {
+        0% {
+          top: -100%;
+        }
+        100% {
+          top: 100%;
+        }
+      }
+
+      /* Scroll Reveal */
+      .rd-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .rd-reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .rd-reveal.delay-1 {
+        transition-delay: 0.12s;
+      }
+      .rd-reveal.delay-2 {
+        transition-delay: 0.24s;
+      }
+      .rd-reveal.delay-3 {
+        transition-delay: 0.36s;
+      }
+      .rd-reveal.delay-4 {
+        transition-delay: 0.48s;
+      }
+
+      /* Responsive */
+      @media (max-width: 1199px) {
+        .project-card.span-6 {
+          grid-column: span 12;
+        }
+        .project-card.span-5 {
+          grid-column: span 6;
+        }
+        .project-card.span-4 {
+          grid-column: span 6;
+        }
+        .process-row {
+          grid-template-columns: 60px 1fr;
+        }
+        .proc-desc {
+          display: none;
+        }
+      }
+      @media (max-width: 767px) {
+        .project-card.span-5,
+        .project-card.span-6,
+        .project-card.span-4 {
+          grid-column: span 12;
+        }
+        .pl-item {
+          grid-template-columns: 50px 1fr;
+        }
+        .pl-arrow {
+          display: none;
+        }
+        .process-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .stat-block {
+          border-right: none;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .stat-block:last-child {
+          border-bottom: none;
+        }
+        .hero-stats {
+          gap: 24px;
+        }
+        .hs-num {
+          font-size: 28px;
+        }
+      }
+      @media (max-width: 575px) {
+        .view-toggle {
+          display: none;
+        }
+        .filter-btn {
+          padding: 14px 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body id="show-grid">
+    <!--[if lte IE 9]>
+      <p class="browserupgrade">
+        You are using an <strong>outdated</strong> browser. Please
+        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+        your experience and security.
+      </p>
+    <![endif]-->
+
+    <div class="cursor"></div>
+    <div class="cursor2"></div>
+
+    <!-- ==============================
+         Sidemenu
+    ============================== -->
+    <div class="sidemenu-wrapper">
+      <div class="sidemenu-content">
+        <button class="closeButton sideMenuCls">
+          <i class="far fa-times"></i>
+        </button>
+        <div class="widget footer-widget mb-0">
+          <div class="th-widget-about">
+            <div class="about-logo">
+              <a href="index.html"
+                ><img
+                  src="assets/img/rd-logo.png"
+                  class="img-fluid"
+                  width="140"
+                  alt="Renaissance"
+              /></a>
+            </div>
+            <p class="about-text">
+              Minimal interiors often feel larger than they are. Neutral colors,
+              natural materials, and an uncluttered layout help reflect light
+              and create an airy,
+            </p>
+          </div>
+        </div>
+        <div class="widget footer-widget">
+          <h3 class="widget_title">Featured Blog</h3>
+          <div class="recent-post-wrap">
+            <div class="recent-post">
+              <div class="media-img">
+                <a href="blog-details.html"
+                  ><img
+                    src="assets/img/blog/recent-post-1-1.jpg"
+                    alt="Blog Image"
+                /></a>
+              </div>
+              <div class="media-body">
+                <div class="recent-post-meta">
+                  <a href="blog.html">June 12, 2025</a
+                  ><a href="blog.html">6 min read</a>
+                </div>
+                <h4 class="post-title">
+                  <a class="text-inherit" href="blog-details.html"
+                    >Good choice for premium quality interior design?</a
+                  >
+                </h4>
+              </div>
+            </div>
+            <div class="recent-post">
+              <div class="media-img">
+                <a href="blog-details.html"
+                  ><img
+                    src="assets/img/blog/recent-post-1-2.jpg"
+                    alt="Blog Image"
+                /></a>
+              </div>
+              <div class="media-body">
+                <div class="recent-post-meta">
+                  <a href="blog.html">June 12, 2025</a
+                  ><a href="blog.html">6 min read</a>
+                </div>
+                <h4 class="post-title">
+                  <a class="text-inherit" href="blog-details.html"
+                    >Good choice for premium quality interior design?</a
+                  >
+                </h4>
+              </div>
+            </div>
+            <div class="recent-post">
+              <div class="media-img">
+                <a href="blog-details.html"
+                  ><img
+                    src="assets/img/blog/recent-post-1-3.jpg"
+                    alt="Blog Image"
+                /></a>
+              </div>
+              <div class="media-body">
+                <div class="recent-post-meta">
+                  <a href="blog.html">June 12, 2025</a
+                  ><a href="blog.html">6 min read</a>
+                </div>
+                <h4 class="post-title">
+                  <a class="text-inherit" href="blog-details.html"
+                    >Good choice for premium quality interior design?</a
+                  >
+                </h4>
+              </div>
+            </div>
+            <div class="recent-post">
+              <div class="media-img">
+                <a href="blog-details.html"
+                  ><img
+                    src="assets/img/blog/recent-post-1-4.jpg"
+                    alt="Blog Image"
+                /></a>
+              </div>
+              <div class="media-body">
+                <div class="recent-post-meta">
+                  <a href="blog.html">June 12, 2025</a
+                  ><a href="blog.html">6 min read</a>
+                </div>
+                <h4 class="post-title">
+                  <a class="text-inherit" href="blog-details.html"
+                    >Good choice for premium quality interior design?</a
+                  >
+                </h4>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="widget footer-widget">
+          <h3 class="widget_title">Social Media:</h3>
+          <div class="th-social">
+            <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+            <a href="https://pinterest.com"
+              ><i class="fab fa-pinterest-p"></i
+            ></a>
+            <a href="https://linkedin.com"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a href="https://linkedin.com"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         Mobile Menu
+    ============================== -->
+    <div class="th-menu-wrapper">
+      <div class="th-menu-area text-center">
+        <button class="th-menu-toggle">
+          <i class="fal fa-times text-white"></i>
+        </button>
+        <div class="mobile-logo">
+          <a href="index.html"
+            ><img
+              src="assets/img/rd-logo.png"
+              class="img-fluid"
+              width="140"
+              alt="Renaissance"
+          /></a>
+        </div>
+        <div class="th-mobile-menu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="menu-item-has-children">
+              <a href="#">Brands</a>
+              <ul class="sub-menu">
+                <li><a href="brands.html">Brands Portfolio</a></li>
+                <li><a href="rd-collections.html">RD Collections</a></li>
+              </ul>
+            </li>
+            <li><a href="products.html">Products</a></li>
+            <li class="menu-item-has-children">
+              <a href="#">Services</a>
+              <ul class="sub-menu">
+                <li><a href="service.html">Our Services</a></li>
+                <li><a href="service-details.html">Design Studio</a></li>
+                <li><a href="service-details.html">Personal Touch</a></li>
+                <li><a href="service-details.html">Move4U</a></li>
+                <li><a href="service-details.html">Personal Shopper</a></li>
+              </ul>
+            </li>
+            <li class="menu-item-has-children">
+              <a href="#">Projects</a>
+              <ul class="sub-menu">
+                <li><a href="project.html">Project</a></li>
+                <li><a href="project-details.html">Project Details</a></li>
+              </ul>
+            </li>
+            <li class="menu-item-has-children">
+              <a href="#">Blog</a>
+              <ul class="sub-menu">
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="blog-details.html">Blog Details</a></li>
+              </ul>
+            </li>
+            <li><a href="contact-us.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         Header
+    ============================== -->
+    <header class="th-header header-layout4 header-absolute">
+      <div class="sticky-wrapper">
+        <div class="container">
+          <div class="menu-area">
+            <div class="row align-items-center justify-content-between">
+              <div class="col-auto col-xl-1">
+                <div class="header-logo">
+                  <a href="index.html"
+                    ><img
+                      src="assets/img/rd-logo.png"
+                      class="img-fluid"
+                      width="140"
+                      alt="Renaissance"
+                  /></a>
+                </div>
+              </div>
+              <div class="col-auto col-xl-8">
+                <nav class="main-menu d-none d-xl-inline-block">
+                  <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li class="menu-item-has-children">
+                      <a href="#">Brands</a>
+                      <ul class="sub-menu">
+                        <li><a href="brands.html">Brands Portfolio</a></li>
+                        <li>
+                          <a href="rd-collections.html">RD Collections</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li><a href="products.html">Products</a></li>
+                    <li class="menu-item-has-children">
+                      <a href="#">Services</a>
+                      <ul class="sub-menu">
+                        <li><a href="service.html">Our Services</a></li>
+                        <li>
+                          <a href="service-details.html">Design Studio</a>
+                        </li>
+                        <li>
+                          <a href="service-details.html">Personal Touch</a>
+                        </li>
+                        <li><a href="service-details.html">Move4U</a></li>
+                        <li>
+                          <a href="service-details.html">Personal Shopper</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="menu-item-has-children active">
+                      <a href="#">Projects</a>
+                      <ul class="sub-menu">
+                        <li><a href="project.html">Project</a></li>
+                        <li>
+                          <a href="project-details.html">Project Details</a>
+                        </li>
+                      </ul>
+                    </li>
+                    <li class="menu-item-has-children">
+                      <a href="#">Blog</a>
+                      <ul class="sub-menu">
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="blog-details.html">Blog Details</a></li>
+                      </ul>
+                    </li>
+                    <li><a href="contact-us.html">Contact</a></li>
+                  </ul>
+                </nav>
+              </div>
+              <div class="col-auto col-xl-3">
+                <div class="header-button">
+                  <form class="d-none d-xl-block" role="search">
+                    <div class="input-group">
+                      <input
+                        type="search"
+                        class="form-control"
+                        placeholder="Search..."
+                        aria-label="Search"
+                      />
+                      <button class="btn bg-theme text-white" type="submit">
+                        <i class="fas fa-search"></i> Search
+                      </button>
+                    </div>
+                  </form>
+                  <a href="#" class="icon-btn sideMenuToggler d-none d-xl-block"
+                    ><i class="fa-regular fa-bars"></i
+                  ></a>
+                  <button
+                    type="button"
+                    class="th-menu-toggle d-block d-xl-none"
+                  >
+                    <i class="far fa-bars text-white"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==============================
+         Breadcrumb
+    ============================== -->
+    <div class="breadcumb-area">
+      <div
+        class="breadcumb-wrapper"
+        data-bg-src="assets/img/bg/service_bg_1.jpg"
+      >
+        <div class="container">
+          <div class="breadcumb-content py-5">
+            <span class="breadcumb-subtitle text-start text-white"
+              >Portfolio</span
+            >
+            <h1 class="breadcumb-title text-anime text-white text-start">
+              Our <em class="text-yellow">Crafted</em><br />Projects
+            </h1>
+            <p class="breadcumb-desc text-start">
+              Every space we design is a unique story — shaped by your vision,
+              elevated by our craft.
+            </p>
+            
+          </div>
+        </div>
+      </div>
+      <div
+        class="breadcumb-shape ShapeAni"
+        data-bg-src="assets/img/shape/scale.png"
+      ></div>
+      <div class="scroll-hint">
+        <div class="scroll-hint-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+
+    <!-- ==============================
+         Filter Bar
+    ============================== -->
+    <div class="project-filter-bar">
+      <div class="container">
+        <div class="filter-inner">
+          <div class="filter-tabs" id="filterTabs">
+            <button class="filter-btn active" data-filter="all">
+              All Projects <span class="tab-count">12</span>
+            </button>
+            <button class="filter-btn" data-filter="residential">
+              Residential <span class="tab-count">5</span>
+            </button>
+            <button class="filter-btn" data-filter="commercial">
+              Commercial <span class="tab-count">3</span>
+            </button>
+            <button class="filter-btn" data-filter="hospitality">
+              Hospitality <span class="tab-count">3</span>
+            </button>
+            <button class="filter-btn" data-filter="office">
+              Office <span class="tab-count">2</span>
+            </button>
+          </div>
+          <div class="view-toggle">
+            <button class="view-btn active" id="btnGrid" title="Grid View">
+              <i class="fa-solid fa-grid-2"></i>
+            </button>
+            <button class="view-btn" id="btnList" title="List View">
+              <i class="fa-solid fa-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         Projects Section
+    ============================== -->
+    <section class="space-top space-bottom bg-light">
+      <div class="container">
+        <p class="project-result-count rd-reveal">
+          Showing <strong id="visibleCount">12</strong> projects
+        </p>
+
+        <!-- GRID VIEW -->
+        <div class="row g-4" id="projectsGrid">
+          <div class="col-12 col-md-6 col-lg-7">
+            <a
+              href="project-details.html"
+              class="project-card h-100  featured rd-reveal"
+              data-cat="residential"
+            >
+              <span class="pc-badge">Featured</span>
+              <img
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1000"
+                alt="The Asgar Penthouse Suite"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Residential</span>
+                <h3 class="pc-title">The Asgar Penthouse Suite</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2024</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Gulshan, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-5">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-5 rd-reveal delay-1"
+              data-cat="commercial"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800"
+                alt="Vertex Corporate HQ"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Commercial</span>
+                <h3 class="pc-title">Vertex Corporate Headquarters</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2024</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Banani, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-5 rd-reveal delay-2"
+              data-cat="hospitality"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800"
+                alt="Maison Blanche Hotel"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Hospitality</span>
+                <h3 class="pc-title">Maison Blanche Boutique Hotel</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2023</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Dhanmondi, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-4 rd-reveal"
+              data-cat="office"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1604328698692-f76ea9498e76?w=800"
+                alt="Horizon Tech Studio"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Office</span>
+                <h3 class="pc-title">Horizon Tech Studio</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2023</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Motijheel, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-4 rd-reveal delay-1"
+              data-cat="residential"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800"
+                alt="Serene Villa"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Residential</span>
+                <h3 class="pc-title">Serene Villa Retreat</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2023</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Bashundhara,
+                    Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-5">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-4 rd-reveal delay-2"
+              data-cat="commercial"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1000"
+                alt="Luxe Showroom"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Commercial</span>
+                <h3 class="pc-title">Luxe Furniture Showroom</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2022</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Uttara, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-7">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-6 rd-reveal"
+              data-cat="residential"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=900"
+                alt="Modern Sky Apartment"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Residential</span>
+                <h3 class="pc-title">Modern Sky Apartment</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2022</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Mirpur, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-6 rd-reveal delay-1"
+              data-cat="hospitality"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+                alt="Amber Fine Dining"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Hospitality</span>
+                <h3 class="pc-title">Amber Fine Dining Experience</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2022</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Gulshan 2, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-4 rd-reveal"
+              data-cat="office"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800"
+                alt="Nest Co-Working"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Office</span>
+                <h3 class="pc-title">Nest Co-Working Hub</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2022</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Sylhet, BD</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-4 rd-reveal delay-1"
+              data-cat="residential"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800"
+                alt="Park View Residence"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Residential</span>
+                <h3 class="pc-title">Park View Residence</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2021</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Mohakhali, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-8">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-4 rd-reveal delay-2"
+              data-cat="commercial"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800"
+                alt="Aurora Retail"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Commercial</span>
+                <h3 class="pc-title">Aurora Retail Concept Store</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2021</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Dhanmondi, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="row g-3">
+              <div class="col-12">
+                <a
+                  href="project-details.html"
+                  class="project-card h-100 span-4 rd-reveal delay-3"
+                  data-cat="hospitality"
+                >
+                  <img
+                    src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800"
+                    alt="Tranquil Spa"
+                    class="pc-img"
+                  />
+                  <div class="pc-overlay"></div>
+                  <div class="pc-arrow">
+                    <i class="fas fa-arrow-up-right"></i>
+                  </div>
+                  <div class="pc-content">
+                    <span class="pc-cat">Hospitality</span>
+                    <h3 class="pc-title">Tranquil Wellness &amp; Spa</h3>
+                    <div class="pc-meta">
+                      <span class="pc-year"
+                        ><i class="far fa-calendar-alt"></i> 2021</span
+                      >
+                      <span class="pc-loc"
+                        ><i class="fas fa-location-dot"></i> Uttara, Dhaka</span
+                      >
+                    </div>
+                  </div>
+                </a>
+              </div>
+              <div class="col-12">
+            <a
+              href="project-details.html"
+              class="project-card h-100 span-6 rd-reveal delay-1"
+              data-cat="hospitality"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+                alt="Amber Fine Dining"
+                class="pc-img"
+              />
+              <div class="pc-overlay"></div>
+              <div class="pc-arrow"><i class="fas fa-arrow-up-right"></i></div>
+              <div class="pc-content">
+                <span class="pc-cat">Hospitality</span>
+                <h3 class="pc-title">Amber Fine Dining Experience</h3>
+                <div class="pc-meta">
+                  <span class="pc-year"
+                    ><i class="far fa-calendar-alt"></i> 2022</span
+                  >
+                  <span class="pc-loc"
+                    ><i class="fas fa-location-dot"></i> Gulshan 2, Dhaka</span
+                  >
+                </div>
+              </div>
+            </a>
+          </div>
+            </div>
+          </div>
+        </div>
+        <!-- /projectsGrid -->
+
+        <!-- LIST VIEW -->
+        <div class="projects-list-view" id="projectsList">
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="residential">
+              <div class="pl-num">01</div>
+              <div>
+                <div class="pl-cat">Residential</div>
+                <h4 class="pl-title">The Asgar Penthouse Suite</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Luxury</span
+                  ><span class="pl-tag">2024</span
+                  ><span class="pl-tag">Gulshan</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="commercial">
+              <div class="pl-num">02</div>
+              <div>
+                <div class="pl-cat">Commercial</div>
+                <h4 class="pl-title">Vertex Corporate Headquarters</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Corporate</span
+                  ><span class="pl-tag">2024</span
+                  ><span class="pl-tag">Banani</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="hospitality">
+              <div class="pl-num">03</div>
+              <div>
+                <div class="pl-cat">Hospitality</div>
+                <h4 class="pl-title">Maison Blanche Boutique Hotel</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Hotel</span
+                  ><span class="pl-tag">2023</span
+                  ><span class="pl-tag">Dhanmondi</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="office">
+              <div class="pl-num">04</div>
+              <div>
+                <div class="pl-cat">Office</div>
+                <h4 class="pl-title">Horizon Tech Studio</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Tech</span
+                  ><span class="pl-tag">2023</span
+                  ><span class="pl-tag">Motijheel</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="residential">
+              <div class="pl-num">05</div>
+              <div>
+                <div class="pl-cat">Residential</div>
+                <h4 class="pl-title">Serene Villa Retreat</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Villa</span
+                  ><span class="pl-tag">2023</span
+                  ><span class="pl-tag">Bashundhara</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="commercial">
+              <div class="pl-num">06</div>
+              <div>
+                <div class="pl-cat">Commercial</div>
+                <h4 class="pl-title">Luxe Furniture Showroom</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Showroom</span
+                  ><span class="pl-tag">2022</span
+                  ><span class="pl-tag">Uttara</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="residential">
+              <div class="pl-num">07</div>
+              <div>
+                <div class="pl-cat">Residential</div>
+                <h4 class="pl-title">Modern Sky Apartment</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Apartment</span
+                  ><span class="pl-tag">2022</span
+                  ><span class="pl-tag">Mirpur</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="hospitality">
+              <div class="pl-num">08</div>
+              <div>
+                <div class="pl-cat">Hospitality</div>
+                <h4 class="pl-title">Amber Fine Dining Experience</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Restaurant</span
+                  ><span class="pl-tag">2022</span
+                  ><span class="pl-tag">Gulshan 2</span>
+                </div>
+              </div>
+              <div class="pl-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="office">
+              <div class="pl-num">09</div>
+              <div>
+                <div class="pl-cat">Office</div>
+                <h4 class="pl-title">Nest Co-Working Hub</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Co-Work</span
+                  ><span class="pl-tag">2022</span
+                  ><span class="pl-tag">Sylhet</span>
+                </div>
+              </div>
+              <div class="pl-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div></div
+          ></a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="residential">
+              <div class="pl-num">10</div>
+              <div>
+                <div class="pl-cat">Residential</div>
+                <h4 class="pl-title">Park View Residence</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Apartment</span
+                  ><span class="pl-tag">2021</span
+                  ><span class="pl-tag">Mohakhali</span>
+                </div>
+              </div>
+              <div class="pl-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div></div
+          ></a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="commercial">
+              <div class="pl-num">11</div>
+              <div>
+                <div class="pl-cat">Commercial</div>
+                <h4 class="pl-title">Aurora Retail Concept Store</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Retail</span
+                  ><span class="pl-tag">2021</span
+                  ><span class="pl-tag">Dhanmondi</span>
+                </div>
+              </div>
+              <div class="pl-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div></div
+          ></a>
+          <a href="project-details.html">
+            <div class="pl-item" data-cat="hospitality">
+              <div class="pl-num">12</div>
+              <div>
+                <div class="pl-cat">Hospitality</div>
+                <h4 class="pl-title">Tranquil Wellness &amp; Spa</h4>
+                <div class="pl-tags">
+                  <span class="pl-tag">Wellness</span
+                  ><span class="pl-tag">2021</span
+                  ><span class="pl-tag">Uttara</span>
+                </div>
+              </div>
+              <div class="pl-arrow">
+                <i class="fas fa-arrow-right"></i>
+              </div></div
+          ></a>
+        </div>
+        <!-- /projectsList -->
+      </div>
+    </section>
+
+    <!-- ==============================
+         Stats Strip
+    ============================== -->
+    <div class="stats-strip">
+      <div class="container">
+        <div class="row g-0">
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-block rd-reveal">
+              <span class="stat-ico"
+                ><i class="fas fa-ruler-combined"></i
+              ></span>
+              <span class="stat-num-val" data-target="248">0</span
+              ><span class="stat-plus">+</span>
+              <span class="stat-lbl">Projects Completed</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-block rd-reveal delay-1">
+              <span class="stat-ico"><i class="fas fa-users"></i></span>
+              <span class="stat-num-val" data-target="195">0</span
+              ><span class="stat-plus">+</span>
+              <span class="stat-lbl">Happy Clients</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-block rd-reveal delay-2">
+              <span class="stat-ico"><i class="fas fa-award"></i></span>
+              <span class="stat-num-val" data-target="32">0</span
+              ><span class="stat-plus"></span>
+              <span class="stat-lbl">Awards Won</span>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="stat-block rd-reveal delay-3">
+              <span class="stat-ico"><i class="fas fa-building"></i></span>
+              <span class="stat-num-val" data-target="12">0</span
+              ><span class="stat-plus">+</span>
+              <span class="stat-lbl">Years Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==============================
+         CTA
+    ============================== -->
+    <section class="project-cta">
+      <div class="container position-relative">
+        <span class="cta-tag rd-reveal">Ready to Begin?</span>
+        <h2 class="cta-title rd-reveal">
+          Let's Design Your<br /><em class="text-yellow">Dream Space</em>
+        </h2>
+        <p class="cta-desc rd-reveal">
+          Whether it's a home, office, or hotel — we're ready to transform your
+          space into something extraordinary.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap rd-reveal">
+          <a
+            href="contact-us.html"
+            class="th-btn bg-theme text-white black-border"
+            >Start a Project <i class="fas fa-arrow-right ms-2"></i
+          ></a>
+          <a href="about.html" class="th-btn style3 white-border"
+            >Learn About Us</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================
+         Footer Area
+    ============================== -->
+    <footer class="footer-wrapper footer-layout2">
+      <div class="widget-area">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-8">
+              <div class="row g-5 justify-content-between">
+                <div class="col-md-4 col-xl-4">
+                  <div class="">
+                    <div class="mb-3">
+                      <a href="index.html"
+                        ><img
+                          src="assets/img/rd-logo.jpg"
+                          class="img-fluid"
+                          width="200"
+                          alt="Renaissance"
+                      /></a>
+                    </div>
+                    <p>
+                      Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                      Alias reprehenderit consectetur nostrum sit ad minus
+                      facilis blanditiis explicabo quisquam fugiat! Ipsa,
+                      voluptatem quo eaque quae recusandae enim dolores soluta
+                      amet.
+                    </p>
+                    <div class="social-links g-4">
+                      <a href="https://www.facebook.com/"
+                        ><i class="fab fa-facebook-f"></i
+                      ></a>
+                      <a href="https://www.twitter.com/"
+                        ><i class="fab fa-twitter"></i
+                      ></a>
+                      <a href="https://www.linkedin.com/"
+                        ><i class="fab fa-linkedin-in"></i
+                      ></a>
+                      <a href="https://www.whatsapp.com/"
+                        ><i class="fab fa-whatsapp"></i
+                      ></a>
+                      <a href="https://www.youtube.com/"
+                        ><i class="fab fa-youtube"></i
+                      ></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-xl-4">
+                  <div class="widget footer-widget">
+                    <h3 class="widget_title">Contact Us</h3>
+                    <div class="th-widget-about">
+                      <p class="footer-info">
+                        <i class="fa-regular fa-location-dot"></i>Level 4 & 5,
+                        Asfia Tower, Plot 76 Road No. 11, Dhaka 1213
+                      </p>
+                      <p class="footer-info">
+                        <i class="fa-sharp fa-solid fa-phone"></i>
+                        <span>
+                          <a class="text-inherit d-block" href="tel:01613599999"
+                            >01613599999</a
+                          >
+                          <a class="text-inherit" href="tel:01613599999"
+                            >01613599999</a
+                          >
+                        </span>
+                      </p>
+                      <p class="footer-info">
+                        <i class="fa-sharp fa-solid fa-envelope"></i>
+                        <span>
+                          <a class="text-inherit" href="mailto:rd@rdbd.net"
+                            >rd@rdbd.net</a
+                          >
+                          <a
+                            class="text-inherit"
+                            href="mailto:renaissance@gmail.com"
+                            >renaissance@gmail.com</a
+                          >
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-4 col-xl-4">
+                  <div class="widget widget_nav_menu footer-line footer-widget">
+                    <h3 class="widget_title">Learn More</h3>
+                    <div class="menu-all-pages-container">
+                      <ul class="menu">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="brands.html">Brands</a></li>
+                        <li><a href="products.html">Projects</a></li>
+                        <li><a href="service.html">Services</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4">
+              <div class="row">
+                <div class="col-12">
+                  <div class="gsap-cursor">
+                    <h3 class="box-title">
+                      LIVE <span class="text-theme">IN</span> STYLE
+                    </h3>
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-1.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-2.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-3.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-4.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-1.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-2.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-3.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-4.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-1.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-2.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-2.jpg"
+                      alt=""
+                    />
+                    <img
+                      class="cursor-picture"
+                      src="assets/img/bg/footer-img-3.jpg"
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="copyright-wrap">
+        <p class="copyright-text">
+          Copyright <i class="fal fa-copyright"></i> 2025 RD. All Rights
+          Reserved. Design &amp; Developed By
+          <a
+            href="http://techcloudltd.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Tech CLoud Ltd.</a
+          >
+        </p>
+      </div>
+    </footer>
+
+    <!-- Scroll To Top -->
+    <div class="scroll-top">
+      <svg
+        class="progress-circle svg-content"
+        width="100%"
+        height="100%"
+        viewBox="-1 -1 102 102"
+      >
+        <path
+          d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"
+          style="
+            transition: stroke-dashoffset 10ms linear 0s;
+            stroke-dasharray: 307.919, 307.919;
+            stroke-dashoffset: 307.919;
+          "
+        ></path>
+      </svg>
+    </div>
+
+    <!-- ==============================
+         All JS — exact from your template
+    ============================== -->
+    <script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="assets/js/jquery.counterup.min.js"></script>
+    <script src="assets/js/circle-progress.js"></script>
+    <script src="assets/js/jquery-ui.min.js"></script>
+    <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/js/isotope.pkgd.min.js"></script>
+    <script src="assets/js/nice-select.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/threesixty.min.js"></script>
+    <script src="assets/js/panolens.min.js"></script>
+    <script src="assets/js/gsap.min.js"></script>
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <script src="assets/js/SplitText.js"></script>
+    <script src="assets/js/SplitType.js"></script>
+    <script src="assets/js/lenis.min.js"></script>
+    <script src="assets/js/CustomEase.min.js"></script>
+    <script src="assets/js/main.js"></script>
+
+    <!-- Page JS -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        /* ---- Filter ---- */
+        var filterBtns = document.querySelectorAll(".filter-btn");
+        var gridCards = document.querySelectorAll(
+          "#projectsGrid .project-card",
+        );
+        var listItems = document.querySelectorAll("#projectsList .pl-item");
+        var countEl = document.getElementById("visibleCount");
+
+        function applyFilter(filter) {
+          var n = 0;
+          gridCards.forEach(function (c) {
+            var match =
+              filter === "all" || c.getAttribute("data-cat") === filter;
+            c.style.opacity = match ? "1" : "0.15";
+            c.style.transform = match ? "" : "scale(0.97)";
+            c.style.pointerEvents = match ? "" : "none";
+            if (match) n++;
+          });
+          listItems.forEach(function (i) {
+            var match =
+              filter === "all" || i.getAttribute("data-cat") === filter;
+            i.style.opacity = match ? "1" : "0.15";
+            i.style.pointerEvents = match ? "" : "none";
+          });
+          countEl.textContent = n;
+        }
+
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            filterBtns.forEach(function (b) {
+              b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            applyFilter(btn.getAttribute("data-filter"));
+          });
+        });
+
+        /* ---- View Toggle ---- */
+        document
+          .getElementById("btnGrid")
+          .addEventListener("click", function () {
+            this.classList.add("active");
+            document.getElementById("btnList").classList.remove("active");
+            document.getElementById("projectsGrid").style.display = "flex";
+            document.getElementById("projectsList").style.display = "none";
+          });
+        document
+          .getElementById("btnList")
+          .addEventListener("click", function () {
+            this.classList.add("active");
+            document.getElementById("btnGrid").classList.remove("active");
+            document.getElementById("projectsGrid").style.display = "none";
+            document.getElementById("projectsList").style.display = "block";
+          });
+
+        /* ---- Scroll Reveal ---- */
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) e.target.classList.add("in-view");
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -36px 0px" },
+        );
+        document.querySelectorAll(".rd-reveal").forEach(function (el) {
+          observer.observe(el);
+        });
+
+        /* ---- Counter ---- */
+        function countUp(el, target) {
+          var step = target / (1800 / 16),
+            val = 0;
+          (function tick() {
+            val += step;
+            if (val >= target) {
+              el.textContent = target;
+              return;
+            }
+            el.textContent = Math.floor(val);
+            requestAnimationFrame(tick);
+          })();
+        }
+
+        var counted = false;
+        new IntersectionObserver(
+          function (entries) {
+            if (entries[0].isIntersecting && !counted) {
+              counted = true;
+              document.querySelectorAll(".stat-num-val").forEach(function (el) {
+                countUp(el, parseInt(el.getAttribute("data-target"), 10));
+              });
+            }
+          },
+          { threshold: 0.3 },
+        ).observe(document.querySelector(".stats-strip"));
+      });
+    </script>
+  </body>
+</html>

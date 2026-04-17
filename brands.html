@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>RD - Brand Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <link rel="icon" type="image/png" sizes="60x60" href="assets/img/rd-logo.png" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet" />
+
+  <!-- All CSS File -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+  <link rel="stylesheet" href="assets/css/gallery-fonts.css" />
+  <link rel="stylesheet" href="assets/css/magnific-popup.min.css" />
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes expandWidth {
+      from {
+        width: 0;
+      }
+
+      to {
+        width: 100px;
+      }
+    }
+
+    .category-section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .category-title {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 50px;
+      text-align: center;
+      color: var(--primary-gold);
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .category-title::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 1px;
+      background: var(--primary-gold);
+    }
+
+    .brand-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      background: #2d2d2d;
+      height: 350px;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+    }
+
+    .brand-image {
+      width: 100%;
+      height: 100% !important;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .brand-card:hover .brand-image {
+      transform: scale(1.1);
+    }
+
+    .brand-info {
+      position: absolute;
+      width: 100%;
+      bottom: 0;
+      z-index: 999;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(to top, rgba(3, 51, 53, 0.8), rgba(3, 51, 53, 0.6));
+    }
+
+    .brand-name {
+      position: relative;
+      font-size: 1.3rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+      margin: 0;
+    }
+
+    .brand-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to top,
+          rgba(3, 51, 53, 0.9),
+          rgba(3, 51, 53, 0.5));
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-card:hover .brand-overlay {
+      opacity: 1;
+    }
+
+    .overlay-icon {
+      font-size: 3rem;
+      color: #fff;
+      animation: scaleIn 0.5s ease;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0);
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+
+      .category-title {
+        font-size: 2rem;
+      }
+
+      .brand-card {
+        height: 300px;
+      }
+    }
+
+    .stagger-animation {
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .stagger-animation:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .stagger-animation:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .stagger-animation:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+
+    .stagger-animation:nth-child(4) {
+      animation-delay: 0.4s;
+    }
+
+    .stagger-animation:nth-child(5) {
+      animation-delay: 0.5s;
+    }
+
+    .stagger-animation:nth-child(6) {
+      animation-delay: 0.6s;
+    }
+  </style>
+</head>
+
+<body id="show-grid">
+  <div class="cursor"></div>
+  <div class="cursor2"></div>
+
+  <!-- Sidemenu (same as original) -->
+  <div class="sidemenu-wrapper">
+    <div class="sidemenu-content">
+      <button class="closeButton sideMenuCls">
+        <i class="far fa-times"></i>
+      </button>
+      <div class="widget footer-widget mb-0">
+        <div class="th-widget-about">
+          <div class="about-logo">
+            <a href="index.html"><img src="assets/img/rd-logo.png" class="img-fluid" width="140"
+                alt="Renaissance" /></a>
+          </div>
+          <p class="about-text">
+            Minimal interiors often feel larger than they are. Neutral colors,
+            natural materials, and an uncluttered layout help reflect light
+            and create an airy,
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="th-menu-wrapper">
+    <div class="th-menu-area text-center">
+      <button class="th-menu-toggle">
+        <i class="fal fa-times text-white"></i>
+      </button>
+      <div class="mobile-logo">
+        <a href="index.html"><img src="assets/img/rd-logo.png" class="img-fluid" width="140" alt="Renaissance" /></a>
+      </div>
+      <div class="th-mobile-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="menu-item-has-children">
+            <a href="#">Brands</a>
+            <ul class="sub-menu">
+              <li><a href="brands.html">Brand Portfolio</a></li>
+              <li><a href="brands.html">Brands Portfolio</a></li>
+              <li><a href="rd-collections.html">RD Collections</a></li>
+            </ul>
+          </li>
+          <li><a href="products.html">Products</a></li>
+          <li class="menu-item-has-children">
+            <a href="#">Services</a>
+            <ul class="sub-menu">
+              <li><a href="service.html">Our Services</a></li>
+              <li><a href="service-details.html">Design Studio</a></li>
+              <li><a href="service-details.html">Personal Touch</a></li>
+              <li><a href="service-details.html">Move4U</a></li>
+              <li><a href="service-details.html">Personal Shopper</a></li>
+            </ul>
+          </li>
+          <li class="menu-item-has-children">
+            <a href="#">Projects</a>
+            <ul class="sub-menu">
+              <li><a href="project.html">project</a></li>
+              <li><a href="project-details.html">project details</a></li>
+            </ul>
+          </li>
+          <li class="menu-item-has-children">
+            <a href="#">Blog</a>
+            <ul class="sub-menu">
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="blog-details.html">Blog Details</a></li>
+            </ul>
+          </li>
+          <li><a href="contact-us.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="th-header header-layout4 header-absolute">
+    <div class="sticky-wrapper">
+      <div class="container">
+        <div class="menu-area">
+          <div class="row align-items-center justify-content-between">
+            <div class="col-auto col-xl-1">
+              <div class="header-logo">
+                <a href="index.html"><img src="assets/img/rd-logo.png" class="img-fluid" width="140"
+                    alt="Renaissance" /></a>
+              </div>
+            </div>
+            <div class="col-auto col-xl-8">
+              <nav class="main-menu d-none d-xl-inline-block">
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Brands</a>
+                    <ul class="sub-menu">
+                      <li>
+                        <a href="brands.html">Brand Portfolio</a>
+                      </li>
+                      <li>
+                        <a href="rd-collections.html">RD Collections</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li><a href="products.html">Products</a></li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Services</a>
+                    <ul class="sub-menu">
+                      <li><a href="service.html">Our Services</a></li>
+                      <li>
+                        <a href="service-details.html">Design Studio</a>
+                      </li>
+                      <li>
+                        <a href="service-details.html">Personal Touch</a>
+                      </li>
+                      <li><a href="service-details.html">Move4U</a></li>
+                      <li>
+                        <a href="service-details.html">Personal Shopper</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Projects</a>
+                    <ul class="sub-menu">
+                      <li><a href="project.html">project</a></li>
+                      <li>
+                        <a href="project-details.html">project details</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Blog</a>
+                    <ul class="sub-menu">
+                      <li><a href="blog.html">Blog</a></li>
+                      <li><a href="blog-details.html">Blog Details</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="contact-us.html">Contact</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="col-auto col-xl-3">
+              <div class="header-button">
+                <form class="d-none d-xl-block" role="search">
+                  <div class="input-group">
+                    <input type="search" class="form-control" placeholder="Search..." aria-label="Search" />
+                    <button class="btn bg-theme text-white" type="submit">
+                      <i class="fas fa-search"></i> Search
+                    </button>
+                  </div>
+                </form>
+                <a href="#" class="icon-btn sideMenuToggler d-none d-xl-block"><i class="fa-regular fa-bars"></i></a>
+                <button type="button" class="th-menu-toggle d-block d-xl-none">
+                  <i class="far fa-bars text-white"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <div class="breadcumb-area">
+    <div class="breadcumb-wrapper"
+      data-bg-src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2500&auto=format&fit=crop&q=100">
+      <div class="container">
+        <div class="breadcumb-content mt-5">
+          <h1 class="breadcumb-title text-white">Brand Portfolio</h1>
+          <p style="color: #fff; font-size: 18px; margin-top: 15px">
+            Curating Excellence in Design & Living
+          </p>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Categories -->
+  <!-- Fashion Brands -->
+  <div class="category-section">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">FASHION BRANDS</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800" alt="Versace Home"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Versace Home</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800" alt="Roberto Cavalli Home"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Roberto Cavalli Home</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800" alt="Etro Home Interiors"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Etro Home Interiors</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1540932239986-30128078f3c5?w=800" alt="Gianfranco Ferre Home"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Gianfranco Ferre Home</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1567016432779-094069958ea5?w=800" alt="Jumbo Collections"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Jumbo Collections</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800" alt="Luxence"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Luxence</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Brands -->
+  <div class="category-section bg-light">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">LUXURY BRANDS</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Pietro Constantini"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Pietro Constantini</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1558211583-d26f610c1eb1?w=800" alt="Gamma"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Gamma</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=800" alt="Longhi"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Longhi</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800" alt="Turri"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Turri</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800" alt="Rugiano"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Rugiano</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800" alt="Alf DaFre"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Alf DaFre</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800" alt="Alf Italia"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Alf Italia</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800" alt="Milano&Design"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Milano&Design</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RD Collections -->
+  <div class="category-section">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">RD COLLECTIONS</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-6 stagger-animation">
+          <a href="rd-collections.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800" alt="RD Collections"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">RD Collections</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outdoor Furniture -->
+  <div class="category-section bg-light">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">OUTDOOR FURNITURE</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=800" alt="Higold"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Higold</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="DFN"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">DFN</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Office Furniture -->
+  <div class="category-section">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">OFFICE FURNITURE</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-md-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800" alt="Uffix"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Uffix</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fit-outs -->
+  <div class="category-section bg-light">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">FIT-OUTS</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800" alt="Oikos"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Oikos</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=800" alt="Barausse"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Barausse</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800" alt="DQG"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">DQG</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=800" alt="Gardenia Orchidea"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Gardenia Orchidea</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800" alt="Versace Ceramics"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Versace Ceramics</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=800" alt="Sicis"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Sicis</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1509644851169-2acc08aa25b5?w=800" alt="Fantini Mosaici"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Fantini Mosaici</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800" alt="Margraf"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Margraf</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1556912173-46c336c7fd55?w=800" alt="Idea Group"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Idea Group</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=800" alt="Arrital"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Arrital</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800" alt="Technographica"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Technographica</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1615971677499-5467cbab01c0?w=800" alt="Barj Buzzoni"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Barj Buzzoni</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Glass&Glass"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Glass&Glass</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?w=800" alt="Lorenzon"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Lorenzon</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Accessories -->
+  <div class="category-section">
+    <div class="container">
+      <div class="title-area text-center">
+        <span class="sub-title style2 text-anime">Our Brands</span>
+        <h2 class="sec-title split-text">HOME ACCESSORIES</h2>
+      </div>
+      <div class="row">
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1615876234886-fd9a39fda97f?w=800" alt="Etro Home Accessories"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Etro Home Accessories</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800"
+                alt="Rosenthal Meets Versace" class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Rosenthal Meets Versace</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Sahrai"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Sahrai</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800" alt="Carpet Couture"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Carpet Couture</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800" alt="Illulian"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Illulian</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1615529328331-f8917597711f?w=800" alt="AS Creations"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">AS Creations</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800" alt="Versace Wallpaper"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Versace Wallpaper</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800" alt="Aureum"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Aureum</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="col-md-4 col-sm-6 stagger-animation">
+          <a href="brand-details.html">
+            <div class="brand-card">
+              <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800" alt="Paul Smith"
+                class="brand-image" />
+              <div class="brand-info">
+                <h3 class="brand-name">Paul Smith</h3>
+              </div>
+              <div class="brand-overlay">
+                <i class="fas fa-eye overlay-icon"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--==============================
+	Footer Area
+==============================-->
+  <footer class="footer-wrapper footer-layout2">
+    <div class="widget-area">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-8">
+            <div class="row g-5 justify-content-between">
+              <div class="col-md-4 col-xl-4">
+                <div class="">
+                  <div class="mb-3">
+                    <a href="index.html"><img src="assets/img/logo-silver.png" class="img-fluid" width="260"
+                        alt="Renaissance " /></a>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                    Alias reprehenderit consectetur nostrum sit ad minus
+                    facilis blanditiis explicabo quisquam fugiat! Ipsa,
+                    voluptatem quo eaque quae recusandae enim dolores soluta
+                    amet.
+                  </p>
+                  <div class="social-links g-4">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-xl-4">
+                <div class="widget footer-widget">
+                  <h3 class="widget_title">Contact Us</h3>
+                  <div class="th-widget-about">
+                    <p class="footer-info">
+                      <i class="fa-regular fa-location-dot"></i>Level 4 & 5,
+                      Asfia Tower, Plot 76 Road No. 11, Dhaka 1213
+                    </p>
+
+                    <p class="footer-info">
+                      <i class="fa-sharp fa-solid fa-phone"></i>
+                      <span><a class="text-inherit d-block" href="tel:01613599999">01613599999</a><a
+                          class="text-inherit" href="tel:01613599999">01613599999</a></span>
+                    </p>
+
+                    <p class="footer-info">
+                      <i class="fa-sharp fa-solid fa-envelope"></i><span>
+                        <a class="text-inherit" href="mailto:rd@rdbd.net">rd@rdbd.net</a>
+                        <a class="text-inherit" href="mailto:renaissance@gmail.com">renaissance@gmail.com</a></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-xl-4">
+                <div class="widget widget_nav_menu footer-line footer-widget">
+                  <h3 class="widget_title">Learn More</h3>
+                  <div class="menu-all-pages-container">
+                    <ul class="menu">
+                      <li><a href="about.html">About Us</a></li>
+                      <li><a href="brands.html">Brands</a></li>
+                      <li><a href="products.html">Products</a></li>
+                      <li><a href="service.html">Services</a></li>
+                      <li><a href="project.html">Projects</a></li>
+                      <li><a href="blog.html">Blog</a></li>
+                      <li><a href="contact-us.html">Contact Us</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="row">
+              <div class="col-12">
+                <div class="gsap-cursor">
+                  <h3 class="box-title" style="color: #9ca09f;">
+                    LIVE <span class="" style="color: #d7dddb;">IN</span> STYLE
+                  </h3>
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-1.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-3.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-4.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-1.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-3.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-4.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-1.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-3.jpg" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright-wrap">
+      <p class="copyright-text">
+        Copyright <i class="fal fa-copyright"></i> 2025 RDL. All Rights
+        Reserved. Design & Developed By
+        <a href="http://techcloudltd.com" target="_blank" rel="noopener noreferrer">Tech CLoud Ltd.</a>
+      </p>
+    </div>
+  </footer>
+
+  <!--********************************
+			Code End  Here 
+	******************************** -->
+    <!-- Whatsapp Chat -->
+  <a
+  href="https://wa.me/8801613599999?text=Hello%20I%20am%20interested%20in%20your%20service"
+  target="_blank"
+  class="whatsapp-float"
+>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+  <!-- Scroll To Top -->
+  <div class="scroll-top">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="
+            transition: stroke-dashoffset 10ms linear 0s;
+            stroke-dasharray: 307.919, 307.919;
+            stroke-dashoffset: 307.919;
+          "></path>
+    </svg>
+  </div>
+
+  <!--==============================
+    All Js File
+============================== -->
+  <!-- Jquery -->
+  <script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+  <!-- Swiper Slider -->
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <!-- Bootstrap -->
+  <script src="assets/js/bootstrap.min.js"></script>
+  <!-- Magnific Popup -->
+  <script src="assets/js/jquery.magnific-popup.min.js"></script>
+  <!-- Counter Up -->
+  <script src="assets/js/jquery.counterup.min.js"></script>
+  <!-- Circle Progress -->
+  <script src="assets/js/circle-progress.js"></script>
+  <!-- Range Slider -->
+  <script src="assets/js/jquery-ui.min.js"></script>
+  <!-- Imagesloadedr -->
+  <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+  <!-- isotope -->
+  <script src="assets/js/isotope.pkgd.min.js"></script>
+  <!-- Nice-select -->
+  <script src="assets/js/nice-select.min.js"></script>
+  <!-- wow -->
+  <script src="assets/js/wow.min.js"></script>
+
+  <!-- 360 degree Js -->
+  <script src="assets/js/threesixty.min.js"></script>
+  <script src="assets/js/panolens.min.js"></script>
+
+  <!-- gsap area start -->
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/SplitText.js"></script>
+  <script src="assets/js/SplitType.js"></script>
+  <!-- Lenis Js -->
+  <script src="assets/js/lenis.min.js"></script>
+
+  <script src="assets/js/CustomEase.min.js"></script>
+  <!-- gsap area end -->
+
+  <!-- Main Js File -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -100px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll(".stagger-animation").forEach((el) => {
+      observer.observe(el);
+    });
+
+    // Smooth scroll for any internal links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute("href"));
+        if (target) {
+          target.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

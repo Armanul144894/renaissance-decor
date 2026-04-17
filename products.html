@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html class="no-js" lang="zxx">
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="x-ua-compatible" content="ie=edge" />
+  <title>RD - Products</title>
+
+  <!-- Mobile Specific Metas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <!-- Favicons - Place favicon.ico in the root directory -->
+  <link rel="icon" type="image/png" sizes="60x60" href="assets/img/rd-logo.png" />
+
+  <meta name="theme-color" content="#ffffff" />
+
+  <!--==============================
+	  Google Fonts
+	============================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet" />
+  <!-- <link rel="preconnect" href="assets/fonts/CabinetGrotesk-Variable.ttf">  -->
+
+  <!--==============================
+	    All CSS File
+	============================== -->
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+  <!-- Fontawesome Icon -->
+  <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+  <!--  Google Fonts -->
+  <link rel="stylesheet" href="assets/css/gallery-fonts.css" />
+
+  <!-- Magnific Popup -->
+  <link rel="stylesheet" href="assets/css/magnific-popup.min.css" />
+  <!-- Swiper Slider -->
+  <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+  <!-- Theme Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <style>
+
+    .category-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      margin-bottom: 30px;
+      height: 100%;
+    }
+
+    .category-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .category-card .card-image {
+      height: 250px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .category-card .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .category-card:hover .card-image img {
+      transform: scale(1.1);
+    }
+
+    .category-card .card-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom,
+          transparent 0%,
+          rgba(0, 0, 0, 0.7) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .category-card .category-number {
+      background: var(--theme-color);
+      color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .category-card .card-body {
+      padding: 20px;
+    }
+
+    .category-card .card-title {
+      color: var(--theme-color);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .product-list {
+      margin-bottom: 15px;
+    }
+
+    .product-list h6 {
+      color: var(--theme-color);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .product-list p {
+      color: #666;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .brand-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand-tag {
+      background: linear-gradient(135deg, var(--theme-color), #033334);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .filter-section {
+      /* background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); */
+      margin-bottom: 30px;
+    }
+
+    .btn-filter {
+      border: 2px solid var(--theme-color);
+      color: var(--theme-color);
+      border-radius: 25px;
+      padding: 8px 20px;
+      margin: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-filter:hover,
+    .btn-filter.active {
+      background: var(--theme-color);
+      color: white;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body id="show-grid">
+  <!--[if lte IE 9]>
+      <p class="browserupgrade">
+        You are using an <strong>outdated</strong> browser. Please
+        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+        your experience and security.
+      </p>
+    <![endif]-->
+
+  <!--********************************
+   		Code Start From Here 
+	******************************** -->
+
+  <div class="cursor"></div>
+  <div class="cursor2"></div>
+
+   <!--==============================
+    Sidemenu
+============================== -->
+  <div class="sidemenu-wrapper">
+    <div class="sidemenu-content">
+      <button class="closeButton sideMenuCls">
+        <i class="far fa-times"></i>
+      </button>
+      <div class="widget footer-widget mb-0">
+        <div class="th-widget-about">
+          <div class="about-logo">
+            <a href="index.html"><img src="assets/img/rd-logo.png" class="img-fluid" width="140"
+                alt="Renaissance " /></a>
+          </div>
+          <p class="about-text">
+            Minimal interiors often feel larger than they are. Neutral colors,
+            natural materials, and an uncluttered layout help reflect light
+            and create an airy,
+          </p>
+        </div>
+      </div>
+      <div class="widget footer-widget">
+        <h3 class="widget_title">Featured Blog</h3>
+        <div class="recent-post-wrap">
+          <div class="recent-post">
+            <div class="media-img">
+              <a href="blog-details.html"><img src="assets/img/blog/recent-post-1-1.jpg" alt="Blog Image" /></a>
+            </div>
+            <div class="media-body">
+              <div class="recent-post-meta">
+                <a href="blog.html">June 12, 2025</a>
+                <a href="blog.html">6 min read</a>
+              </div>
+              <h4 class="post-title">
+                <a class="text-inherit" href="blog-details.html">Good choice for premium quality interior design?</a>
+              </h4>
+            </div>
+          </div>
+          <div class="recent-post">
+            <div class="media-img">
+              <a href="blog-details.html"><img src="assets/img/blog/recent-post-1-2.jpg" alt="Blog Image" /></a>
+            </div>
+            <div class="media-body">
+              <div class="recent-post-meta">
+                <a href="blog.html">June 12, 2025</a>
+                <a href="blog.html">6 min read</a>
+              </div>
+              <h4 class="post-title">
+                <a class="text-inherit" href="blog-details.html">Good choice for premium quality interior design?</a>
+              </h4>
+            </div>
+          </div>
+          <div class="recent-post">
+            <div class="media-img">
+              <a href="blog-details.html"><img src="assets/img/blog/recent-post-1-3.jpg" alt="Blog Image" /></a>
+            </div>
+            <div class="media-body">
+              <div class="recent-post-meta">
+                <a href="blog.html">June 12, 2025</a>
+                <a href="blog.html">6 min read</a>
+              </div>
+              <h4 class="post-title">
+                <a class="text-inherit" href="blog-details.html">Good choice for premium quality interior design?</a>
+              </h4>
+            </div>
+          </div>
+          <div class="recent-post">
+            <div class="media-img">
+              <a href="blog-details.html"><img src="assets/img/blog/recent-post-1-4.jpg" alt="Blog Image" /></a>
+            </div>
+            <div class="media-body">
+              <div class="recent-post-meta">
+                <a href="blog.html">June 12, 2025</a>
+                <a href="blog.html">6 min read</a>
+              </div>
+              <h4 class="post-title">
+                <a class="text-inherit" href="blog-details.html">Good choice for premium quality interior design?</a>
+              </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="widget footer-widget">
+        <h3 class="widget_title">Social Media:</h3>
+        <div class="th-social">
+          <a href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+          <a href="https://linkedin.com"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://youtube.com"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--==============================
+    Mobile Menu
+  ============================== -->
+  <div class="th-menu-wrapper">
+    <div class="th-menu-area text-center">
+      <button class="th-menu-toggle">
+        <i class="fal fa-times text-white"></i>
+      </button>
+      <div class="mobile-logo">
+        <a href="index.html"><img src="assets/img/rd-logo.png" class="img-fluid" width="140" alt="Renaissance " /></a>
+      </div>
+
+      <div class="th-mobile-menu">
+        <ul>
+          <li class="">
+            <a href="index.html">Home</a>
+          </li>
+          <li class="">
+            <a href="about.html">About</a>
+          </li>
+
+          <li class="menu-item-has-children">
+            <a href="#">Brands</a>
+            <ul class="sub-menu">
+              <li><a href="brands.html">Brands Portfolio</a></li>
+              <li><a href="rd-collections.html">RD Collections</a></li>
+            </ul>
+          </li>
+          <li class="">
+            <a href="products.html">Products</a>
+          </li>
+
+          <li class="menu-item-has-children">
+            <a href="#">Services</a>
+            <ul class="sub-menu">
+              <li><a href="service.html">Our Services</a></li>
+              <li><a href="service-details.html">Design Studio</a></li>
+              <li><a href="service-details.html">Personal Touch</a></li>
+              <li><a href="service-details.html">Move4U</a></li>
+              <li><a href="service-details.html">Personal Shopper</a></li>
+            </ul>
+          </li>
+          <li class="menu-item-has-children">
+            <a href="#">Projects</a>
+            <ul class="sub-menu">
+              <li><a href="project.html">project</a></li>
+              <li><a href="project-details.html">project details</a></li>
+            </ul>
+          </li>
+          <li class="menu-item-has-children">
+            <a href="#">Blog</a>
+            <ul class="sub-menu">
+              <li>
+                <a href="blog.html">Blog</a>
+              </li>
+              <li><a href="blog-details.html">Blog Details</a></li>
+            </ul>
+          </li>
+          <li><a href="contact-us.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!--==============================
+	Header Area
+==============================-->
+  <header class="th-header header-layout4 header-absolute">
+    <div class="sticky-wrapper">
+      <!-- Main Menu Area -->
+      <div class="container">
+        <div class="menu-area">
+          <div class="row align-items-center justify-content-between">
+            <div class="col-auto col-xl-1">
+              <div class="header-logo">
+                <a href="index.html"><img src="assets/img/rd-logo.png" class="img-fluid" width="140"
+                    alt="Renaissance " /></a>
+              </div>
+            </div>
+            <div class="col-auto col-xl-8">
+              <nav class="main-menu d-none d-xl-inline-block">
+                <ul>
+                  <li class="">
+                    <a href="index.html">Home</a>
+                  </li>
+                  <li class="">
+                    <a href="about.html">About</a>
+                  </li>
+
+                  <li class="menu-item-has-children">
+                    <a href="#">Brands</a>
+                    <ul class="sub-menu">
+                      <li><a href="brands.html">Brands Portfolio</a></li>
+                      <li>
+                        <a href="rd-collections.html">RD Collections</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="">
+                    <a href="products.html">Products</a>
+                  </li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Services</a>
+                    <ul class="sub-menu">
+                      <li><a href="service.html">Our Services</a></li>
+                      <li>
+                        <a href="service-details.html">Design Studio</a>
+                      </li>
+                      <li>
+                        <a href="service-details.html">Personal Touch</a>
+                      </li>
+                      <li><a href="service-details.html">Move4U</a></li>
+                      <li>
+                        <a href="service-details.html">Personal Shopper</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Projects</a>
+                    <ul class="sub-menu">
+                      <li><a href="project.html">project</a></li>
+                      <li>
+                        <a href="project-details.html">project details</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="menu-item-has-children">
+                    <a href="#">Blog</a>
+                    <ul class="sub-menu">
+                      <li>
+                        <a href="blog.html">Blog</a>
+                      </li>
+                      <li><a href="blog-details.html">Blog Details</a></li>
+                    </ul>
+                  </li>
+                  <li><a href="contact-us.html">Contact</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div class="col-auto col-xl-3">
+              <div class="header-button">
+                <form class="d-none d-xl-block" role="search">
+                  <div class="input-group">
+                    <input type="search" class="form-control" placeholder="Search..." aria-label="Search" />
+                    <button class="btn bg-theme text-white" type="submit">
+                      <i class="fas fa-search"></i> Search
+                    </button>
+                  </div>
+                </form>
+                <a href="#" class="icon-btn sideMenuToggler d-none d-xl-block"><i class="fa-regular fa-bars"></i></a>
+                <button type="button" class="th-menu-toggle d-block d-xl-none">
+                  <i class="far fa-bars text-white"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!--==============================
+    Breadcumb
+============================== -->
+  <div class="breadcumb-area">
+    <div class="breadcumb-wrapper"
+      data-bg-src="assets/img/bg/service_bg_1.jpg">
+      <div class="container">
+        <div class="breadcumb-content mt-5">
+          <h1 class="breadcumb-title text-white">Our Products</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--==============================
+Gallery Area  
+==============================-->
+  <div class="overflow-hidden py-5 overflow-hidden" id="project-sec">
+    <div class="container">
+      <div class="filter-section animate__animated animate__fadeIn">
+        <div class="text-center">
+          <button class="btn btn-filter active" onclick="filterCategory('all')">
+            All Categories
+          </button>
+          <button class="btn btn-filter" onclick="filterCategory('furniture')">
+            Furniture
+          </button>
+          <button class="btn btn-filter" onclick="filterCategory('finishes')">
+            Finishes
+          </button>
+          <button class="btn btn-filter" onclick="filterCategory('accessories')">
+            Accessories
+          </button>
+        </div>
+      </div>
+
+      <div class="row g-5" id="portfolio-grid">
+        <!-- Home Furniture -->
+        <div class="col-lg-4 col-md-6 portfolio-item furniture">
+          <div class="category-card fade-in-up">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80" alt="Home Furniture" />
+              <div class="card-overlay">
+                <div class="category-number">1</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Home Furniture</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>
+                  Sofa, Armchair, Bed, Dining Table, Dining Chair, Bench &
+                  Ottoman, Coffee Table, Console Table, Media Cabinet,
+                  Nightstand, End-tables, Side-tables, Stool
+                </p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brands.html"><span class="brand-tag rounded-pill px-4 py-2">Fashion Brands</span></a>
+                  <a href="brands.html"><span class="brand-tag rounded-pill px-4 py-2">Italian Brands</span></a>
+                  <a href="brands.html"><span class="brand-tag rounded-pill px-4 py-2">RD Collections</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outdoor Furniture -->
+        <div class="col-lg-4 col-md-6 portfolio-item furniture">
+          <div class="category-card fade-in-up" style="animation-delay: 0.1s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80"
+                alt="Outdoor Furniture" />
+              <div class="card-overlay">
+                <div class="category-number">2</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Outdoor Furniture</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>
+                  Sofa, Chair, Dining Table, Coffee Table, Dining Chair,
+                  Trolley, End-table
+                </p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Higold</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">DFN</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Office Furniture -->
+        <div class="col-lg-4 col-md-6 portfolio-item furniture">
+          <div class="category-card fade-in-up" style="animation-delay: 0.2s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+                alt="Office Furniture" />
+              <div class="card-overlay">
+                <div class="category-number">3</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Office Furniture</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Desk, Chair, Bookshelf, Cabinet, Sofa</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Uffix</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doors & Window -->
+        <div class="col-lg-4 col-md-6 portfolio-item finishes">
+          <div class="category-card fade-in-up" style="animation-delay: 0.3s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1534237710431-e2fc698436d0?w=800&q=80" alt="Doors & Window" />
+              <div class="card-overlay">
+                <div class="category-number">4</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Doors & Window</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Entrance Door, Internal Door, Window</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Barausse</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Oikos</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kitchen -->
+        <div class="col-lg-4 col-md-6 portfolio-item furniture">
+          <div class="category-card fade-in-up" style="animation-delay: 0.4s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?w=800&q=80" alt="Kitchen" />
+              <div class="card-overlay">
+                <div class="category-number">5</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Kitchen</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Complete kitchen solutions and cabinetry</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Arrital</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bathroom -->
+        <div class="col-lg-4 col-md-6 portfolio-item furniture">
+          <div class="category-card fade-in-up" style="animation-delay: 0.5s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=800&q=80" alt="Bathroom" />
+              <div class="card-overlay">
+                <div class="category-number">6</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Bathroom</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Complete bathroom fixtures and furniture</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Idea Group</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closet & Wardrobe -->
+        <div class="col-lg-4 col-md-6 portfolio-item furniture">
+          <div class="category-card fade-in-up">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Closet & Wardrobe" />
+              <div class="card-overlay">
+                <div class="category-number">7</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Closet & Wardrobe</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Custom closets and wardrobe systems</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Alf DaFre</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lighting -->
+        <div class="col-lg-4 col-md-6 portfolio-item accessories">
+          <div class="category-card fade-in-up" style="animation-delay: 0.1s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&q=80" alt="Lighting" />
+              <div class="card-overlay">
+                <div class="category-number">8</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Lighting</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Chandelier, Floor Lamp, Table Lamp, Wall Sconce</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">RD Collections</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Glass&Glass</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Lorenzon</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ceramics -->
+        <div class="col-lg-4 col-md-6 portfolio-item finishes">
+          <div class="category-card fade-in-up" style="animation-delay: 0.2s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="Ceramics" />
+              <div class="card-overlay">
+                <div class="category-number">9</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Ceramics</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Premium ceramic tiles and surfaces</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Gardenia Orchidea</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Versace Ceramics</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carpets & Rugs -->
+        <div class="col-lg-4 col-md-6 portfolio-item accessories">
+          <div class="category-card fade-in-up" style="animation-delay: 0.3s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=800&q=80" alt="Carpets & Rugs" />
+              <div class="card-overlay">
+                <div class="category-number">10</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Carpets & Rugs</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Luxury carpets and designer rugs</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">RD Collections</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Sahrai</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Carpet Couture</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Illulian</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mosaic & Vetrite -->
+        <div class="col-lg-4 col-md-6 portfolio-item finishes">
+          <div class="category-card fade-in-up" style="animation-delay: 0.4s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80"
+                alt="Mosaic & Vetrite" />
+              <div class="card-overlay">
+                <div class="category-number">11</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Mosaic & Vetrite</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Artistic mosaic and glass surfaces</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Fantini</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Sicis</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marble -->
+        <div class="col-lg-4 col-md-6 portfolio-item finishes">
+          <div class="category-card fade-in-up" style="animation-delay: 0.5s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Marble" />
+              <div class="card-overlay">
+                <div class="category-number">12</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Marble</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Premium marble and natural stone</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Margraf</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wallpaper & Wallcoverings -->
+        <div class="col-lg-4 col-md-6 portfolio-item finishes">
+          <div class="category-card fade-in-up">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&q=80" alt="Wallpaper" />
+              <div class="card-overlay">
+                <div class="category-number">13</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Wallpaper & Wallcoverings</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Designer wallpapers and wall coverings</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Versace Wallpaper</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">AS Creations</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Home Accessories -->
+        <div class="col-lg-4 col-md-6 portfolio-item accessories">
+          <div class="category-card fade-in-up" style="animation-delay: 0.1s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&q=80"
+                alt="Home Accessories" />
+              <div class="card-overlay">
+                <div class="category-number">14</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Home Accessories</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Tableware, Cushions, Showpieces, Plants</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Aureum</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">RD Collections</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Art & Wall Panels -->
+        <div class="col-lg-4 col-md-6 portfolio-item accessories">
+          <div class="category-card fade-in-up" style="animation-delay: 0.2s">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=800&q=80" alt="Decorative Art" />
+              <div class="card-overlay">
+                <div class="category-number">15</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">Decorative Art & Wall Panels</h3>
+              <div class="product-list">
+                <h6>Available Products:</h6>
+                <p>Artistic wall panels and decorative elements</p>
+              </div>
+              <div class="product-list">
+                <h6>Brands:</h6>
+                <div class="brand-tags">
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Barj Buzzoni</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">Technografica</span></a>
+                  <a href="brand-details.html"><span class="brand-tag rounded-pill px-4 py-2">RD Collections</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--==============================
+	Footer Area
+==============================-->
+  <footer class="footer-wrapper footer-layout2">
+    <div class="widget-area">
+      <div class="container">
+        <div class="row">
+          <div class="col-xl-8">
+            <div class="row g-5 justify-content-between">
+              <div class="col-md-4 col-xl-4">
+                <div class="">
+                  <div class="mb-3">
+                    <a href="index.html"><img src="assets/img/logo-silver.png" class="img-fluid" width="260"
+                        alt="Renaissance " /></a>
+                  </div>
+                  <p>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit.
+                    Alias reprehenderit consectetur nostrum sit ad minus
+                    facilis blanditiis explicabo quisquam fugiat! Ipsa,
+                    voluptatem quo eaque quae recusandae enim dolores soluta
+                    amet.
+                  </p>
+                  <div class="social-links g-4">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-xl-4">
+                <div class="widget footer-widget">
+                  <h3 class="widget_title">Contact Us</h3>
+                  <div class="th-widget-about">
+                    <p class="footer-info">
+                      <i class="fa-regular fa-location-dot"></i>Level 4 & 5,
+                      Asfia Tower, Plot 76 Road No. 11, Dhaka 1213
+                    </p>
+
+                    <p class="footer-info">
+                      <i class="fa-sharp fa-solid fa-phone"></i>
+                      <span><a class="text-inherit d-block" href="tel:01613599999">01613599999</a><a
+                          class="text-inherit" href="tel:01613599999">01613599999</a></span>
+                    </p>
+
+                    <p class="footer-info">
+                      <i class="fa-sharp fa-solid fa-envelope"></i><span>
+                        <a class="text-inherit" href="mailto:rd@rdbd.net">rd@rdbd.net</a>
+                        <a class="text-inherit" href="mailto:renaissance@gmail.com">renaissance@gmail.com</a></span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4 col-xl-4">
+                <div class="widget widget_nav_menu footer-line footer-widget">
+                  <h3 class="widget_title">Learn More</h3>
+                  <div class="menu-all-pages-container">
+                    <ul class="menu">
+                      <li><a href="about.html">About Us</a></li>
+                      <li><a href="brands.html">Brands</a></li>
+                      <li><a href="products.html">Products</a></li>
+                      <li><a href="service.html">Services</a></li>
+                      <li><a href="project.html">Projects</a></li>
+                      <li><a href="blog.html">Blog</a></li>
+                      <li><a href="contact-us.html">Contact Us</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="row">
+              <div class="col-12">
+                <div class="gsap-cursor">
+                  <h3 class="box-title" style="color: #9ca09f;">
+                    LIVE <span class="" style="color: #d7dddb;">IN</span> STYLE
+                  </h3>
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-1.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-3.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-4.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-1.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-3.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-4.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-1.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-2.jpg" alt="" />
+                  <img class="cursor-picture" src="assets/img/bg/footer-img-3.jpg" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="copyright-wrap">
+      <p class="copyright-text">
+        Copyright <i class="fal fa-copyright"></i> 2025 RDL. All Rights
+        Reserved. Design & Developed By
+        <a href="http://techcloudltd.com" target="_blank" rel="noopener noreferrer">Tech CLoud Ltd.</a>
+      </p>
+    </div>
+  </footer>
+
+  <!--********************************
+			Code End  Here 
+	******************************** -->
+    <!-- Whatsapp Chat -->
+  <a
+  href="https://wa.me/8801613599999?text=Hello%20I%20am%20interested%20in%20your%20service"
+  target="_blank"
+  class="whatsapp-float"
+>
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+  <!-- Scroll To Top -->
+  <div class="scroll-top">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="
+            transition: stroke-dashoffset 10ms linear 0s;
+            stroke-dasharray: 307.919, 307.919;
+            stroke-dashoffset: 307.919;
+          "></path>
+    </svg>
+  </div>
+
+  <!--==============================
+    All Js File
+============================== -->
+  <!-- Jquery -->
+  <script src="assets/js/vendor/jquery-3.7.1.min.js"></script>
+  <!-- Swiper Slider -->
+  <script src="assets/js/swiper-bundle.min.js"></script>
+  <!-- Bootstrap -->
+  <script src="assets/js/bootstrap.min.js"></script>
+  <!-- Magnific Popup -->
+  <script src="assets/js/jquery.magnific-popup.min.js"></script>
+  <!-- Counter Up -->
+  <script src="assets/js/jquery.counterup.min.js"></script>
+  <!-- Circle Progress -->
+  <script src="assets/js/circle-progress.js"></script>
+  <!-- Range Slider -->
+  <script src="assets/js/jquery-ui.min.js"></script>
+  <!-- Imagesloadedr -->
+  <script src="assets/js/imagesloaded.pkgd.min.js"></script>
+  <!-- isotope -->
+  <script src="assets/js/isotope.pkgd.min.js"></script>
+  <!-- Nice-select -->
+  <script src="assets/js/nice-select.min.js"></script>
+  <!-- wow -->
+  <script src="assets/js/wow.min.js"></script>
+
+  <!-- 360 degree Js -->
+  <script src="assets/js/threesixty.min.js"></script>
+  <script src="assets/js/panolens.min.js"></script>
+
+  <!-- gsap area start -->
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/SplitText.js"></script>
+  <script src="assets/js/SplitType.js"></script>
+  <!-- Lenis Js -->
+  <script src="assets/js/lenis.min.js"></script>
+
+  <script src="assets/js/CustomEase.min.js"></script>
+  <!-- gsap area end -->
+
+  <!-- Main Js File -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    function filterCategory(category) {
+      const items = document.querySelectorAll(".portfolio-item");
+      const buttons = document.querySelectorAll(".btn-filter");
+
+      buttons.forEach((btn) => btn.classList.remove("active"));
+      event.target.classList.add("active");
+
+      items.forEach((item) => {
+        if (category === "all" || item.classList.contains(category)) {
+          item.style.display = "block";
+          setTimeout(() => {
+            item.querySelector(".category-card").classList.add("fade-in-up");
+          }, 10);
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    // Intersection Observer for scroll animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("fade-in-up");
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    document.querySelectorAll(".category-card").forEach((card) => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+
+</html>

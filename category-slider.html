@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category Tab Slider</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f3f0;
+            font-family: 'Georgia', serif;
+        }
+
+        .category-section {
+            padding: 40px 20px;
+        }
+
+        .category-title {
+            font-size: 32px;
+            color: #4a4a4a;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .nav-pills {
+            gap: 10px;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-pills::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .nav-pills::-webkit-scrollbar-thumb {
+            background: #c9c0b8;
+            border-radius: 10px;
+        }
+
+        .nav-pills .nav-link {
+            background-color: transparent;
+            color: #6a6a6a;
+            border: 1px solid transparent;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-size: 16px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-pills .nav-link:hover {
+            background-color: #e8e4df;
+            color: #4a4a4a;
+        }
+
+        .nav-pills .nav-link.active {
+            background-color: #c9c0b8;
+            color: #2a2a2a;
+            border-color: #c9c0b8;
+        }
+
+        .multi-card-carousel {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+            gap: 20px;
+        }
+
+        .carousel-track.no-transition {
+            transition: none;
+        }
+
+        .product-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 580px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+            padding: 40px 30px;
+        }
+
+        .product-title {
+            color: white;
+            font-size: 42px;
+            font-weight: 300;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .carousel-control-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background-color: rgba(201, 192, 184, 0.8);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .carousel-control-btn:hover {
+            background-color: rgba(201, 192, 184, 1);
+        }
+
+        .carousel-control-btn.prev {
+            left: -60px;
+        }
+
+        .carousel-control-btn.next {
+            right: -60px;
+        }
+
+        .carousel-control-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: #2a2a2a;
+        }
+
+        /* Responsive card widths */
+        @media (min-width: 1200px) {
+            .product-card {
+                width: calc((100% - 40px) / 3);
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .product-card {
+                width: calc((100% - 20px) / 2);
+            }
+        }
+
+        @media (max-width: 767px) {
+            .product-card {
+                width: 100%;
+                height: 400px;
+            }
+
+            .product-title {
+                font-size: 32px;
+            }
+
+            .category-title {
+                font-size: 24px;
+            }
+
+            .carousel-control-btn.prev {
+                left: 10px;
+            }
+
+            .carousel-control-btn.next {
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid category-section">
+        <h2 class="category-title">Categories</h2>
+        
+        <ul class="nav nav-pills" id="categoryTabs">
+            <li class="nav-item">
+                <button class="nav-link active" data-category="sofas">Sofas</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="armchairs">Armchairs</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="beds">Beds</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="tables">Tables</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="chairs">Chairs and stools</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="complements">Complements</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="nightstands">Nightstands</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" data-category="capsule">GMM Capsule</button>
+            </li>
+        </ul>
+
+        <div class="multi-card-carousel">
+            <button class="carousel-control-btn prev" id="prevBtn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+                </svg>
+            </button>
+
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Cards will be dynamically added here -->
+            </div>
+
+            <button class="carousel-control-btn next" id="nextBtn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const track = document.getElementById('carouselTrack');
+        const tabs = document.querySelectorAll('.nav-link');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        
+        // Original cards data
+        const cardsData = [
+            { category: 'sofas', image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=1000&fit=crop', title: 'Sofas' },
+            { category: 'armchairs', image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&h=1000&fit=crop', title: 'Armchairs' },
+            { category: 'beds', image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&h=1000&fit=crop', title: 'Beds' },
+            { category: 'tables', image: 'https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800&h=1000&fit=crop', title: 'Tables' },
+            { category: 'chairs', image: 'https://images.unsplash.com/photo-1503602642458-232111445657?w=800&h=1000&fit=crop', title: 'Chairs' },
+            { category: 'complements', image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&h=1000&fit=crop', title: 'Complements' },
+            { category: 'nightstands', image: 'https://images.unsplash.com/photo-1556228578-dd839f5dd48e?w=800&h=1000&fit=crop', title: 'Nightstands' },
+            { category: 'capsule', image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&h=1000&fit=crop', title: 'GMM Capsule' }
+        ];
+
+        let currentIndex = 0;
+        let cardsPerView = 3;
+        const totalCards = cardsData.length;
+
+        function createCard(data) {
+            return `
+                <div class="product-card" data-category="${data.category}">
+                    <img src="${data.image}" alt="${data.title}">
+                    <div class="product-overlay">
+                        <h3 class="product-title">${data.title}</h3>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initializeCarousel() {
+            // Create triple set of cards for infinite loop (before, current, after)
+            let html = '';
+            
+            // Add cards before (for backward infinite scroll)
+            cardsData.forEach(card => {
+                html += createCard(card);
+            });
+            
+            // Add main set of cards
+            cardsData.forEach(card => {
+                html += createCard(card);
+            });
+            
+            // Add cards after (for forward infinite scroll)
+            cardsData.forEach(card => {
+                html += createCard(card);
+            });
+            
+            track.innerHTML = html;
+            
+            // Start at the middle set
+            currentIndex = totalCards;
+            updateCarousel(true);
+        }
+
+        function updateCardsPerView() {
+            if (window.innerWidth >= 1200) {
+                cardsPerView = 3;
+            } else if (window.innerWidth >= 768) {
+                cardsPerView = 2;
+            } else {
+                cardsPerView = 1;
+            }
+        }
+
+        function updateCarousel(noTransition = false) {
+            const cards = document.querySelectorAll('.product-card');
+            if (cards.length === 0) return;
+            
+            const cardWidth = cards[0].offsetWidth;
+            const gap = 20;
+            const offset = currentIndex * (cardWidth + gap);
+            
+            if (noTransition) {
+                track.classList.add('no-transition');
+            }
+            
+            track.style.transform = `translateX(-${offset}px)`;
+            
+            if (noTransition) {
+                setTimeout(() => {
+                    track.classList.remove('no-transition');
+                }, 2000);
+            }
+            
+            // Update active tab based on current visible card
+            const actualIndex = currentIndex % totalCards;
+            const visibleCategory = cardsData[actualIndex].category;
+            
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-category') === visibleCategory) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        }
+
+        function handleInfiniteLoop() {
+            // If we're at the end of the middle set, jump to beginning of middle set
+            if (currentIndex >= totalCards * 2) {
+                currentIndex = totalCards;
+                updateCarousel(true);
+            }
+            // If we're at the beginning of the middle set, jump to end of middle set
+            else if (currentIndex < totalCards) {
+                currentIndex = totalCards * 2 - 1;
+                updateCarousel(true);
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex--;
+            updateCarousel();
+            setTimeout(handleInfiniteLoop, 1000);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex++;
+            updateCarousel();
+            setTimeout(handleInfiniteLoop, 1000);
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                const categoryIndex = cardsData.findIndex(card => card.category === category);
+                
+                if (categoryIndex !== -1) {
+                    // Jump to the category in the middle set
+                    currentIndex = totalCards + categoryIndex;
+                    updateCarousel();
+                }
+            });
+        });
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            updateCardsPerView();
+            updateCarousel(true);
+        });
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let isDragging = false;
+
+        track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            isDragging = true;
+        });
+
+        track.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+        });
+
+        track.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    currentIndex++;
+                } else {
+                    currentIndex--;
+                }
+                updateCarousel();
+                setTimeout(handleInfiniteLoop, 2000);
+            }
+            isDragging = false;
+        });
+
+        // Mouse drag support for desktop
+        let mouseStartX = 0;
+        let isMouseDragging = false;
+
+        track.addEventListener('mousedown', (e) => {
+            mouseStartX = e.clientX;
+            isMouseDragging = true;
+            track.style.cursor = 'grabbing';
+        });
+
+        track.addEventListener('mousemove', (e) => {
+            if (!isMouseDragging) return;
+            e.preventDefault();
+        });
+
+        track.addEventListener('mouseup', (e) => {
+            if (!isMouseDragging) return;
+            const mouseEndX = e.clientX;
+            const diff = mouseStartX - mouseEndX;
+
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    currentIndex++;
+                } else {
+                    currentIndex--;
+                }
+                updateCarousel();
+                setTimeout(handleInfiniteLoop, 1000);
+            }
+            isMouseDragging = false;
+            track.style.cursor = 'grab';
+        });
+
+        track.addEventListener('mouseleave', () => {
+            if (isMouseDragging) {
+                isMouseDragging = false;
+                track.style.cursor = 'grab';
+            }
+        });
+
+        // Initialize
+        updateCardsPerView();
+        initializeCarousel();
+        track.style.cursor = 'grab';
+    </script>
+</body>
+</html>
